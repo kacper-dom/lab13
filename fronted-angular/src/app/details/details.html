@@ -1,0 +1,21 @@
+<h2>Szczegóły osoby</h2>
+
+<div *ngIf="person$ | async as p; else notFound">
+  <p><strong>Imię:</strong> {{ p.firstName }}</p>
+  <p><strong>Nazwisko:</strong> {{ p.familyName }}</p>
+  <p><strong>Wiek:</strong> {{ p.age || 'brak' }}</p>
+
+  <p><strong>Adres:</strong></p>
+  <ul>
+    <li>Miasto: {{ p.address?.city || 'brak' }}</li>
+    <li>Ulica: {{ p.address?.street || 'brak' }}</li>
+    <li>Kod pocztowy: {{ p.address?.postCode || 'brak' }}</li>
+  </ul>
+
+  <p><a routerLink="/">Powrót</a></p>
+</div>
+
+<ng-template #notFound>
+  <p>Nie znaleziono osoby o podanym identyfikatorze.</p>
+  <p><a routerLink="/">Powrót</a></p>
+</ng-template>

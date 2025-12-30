@@ -1,0 +1,50 @@
+<h2 *ngIf="!isEditMode; else editHeader">Dodaj osobę</h2>
+<ng-template #editHeader>
+  <h2>Edytuj osobę</h2>
+</ng-template>
+
+<form (ngSubmit)="save()">
+  <div>
+    <label>Imię:</label>
+    <input [(ngModel)]="person.firstName" name="firstName" />
+  </div>
+
+  <div>
+    <label>Nazwisko:</label>
+    <input [(ngModel)]="person.familyName" name="familyName" />
+  </div>
+
+  <div>
+    <label>Wiek:</label>
+    <input
+      type="number"
+      [(ngModel)]="person.age"
+      name="age"
+      min="0"
+      max="150"
+    />
+  </div>
+
+  <fieldset>
+    <legend>Adres</legend>
+
+    <div>
+      <label>Miasto:</label>
+      <input [(ngModel)]="person.address!.city" name="city" />
+    </div>
+
+    <div>
+      <label>Ulica:</label>
+      <input [(ngModel)]="person.address!.street" name="street" />
+    </div>
+
+    <div>
+      <label>Kod pocztowy:</label>
+      <input [(ngModel)]="person.address!.postCode" name="postCode" />
+    </div>
+  </fieldset>
+
+  <button type="submit">
+    {{ isEditMode ? 'Zapisz zmiany' : 'Dodaj osobę' }}
+  </button>
+</form>

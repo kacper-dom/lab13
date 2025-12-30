@@ -1,0 +1,11 @@
+<ul *ngIf="loaded && persons.length > 0">
+  <li *ngFor="let p of persons; let i = index">
+    {{ p.firstName }} {{ p.familyName }} (wiek: {{ p.age || 'brak' }})
+    –
+    <a [routerLink]="['/details', i]">Szczegóły</a>
+    |
+    <a [routerLink]="['/edit', i]">Edytuj</a>
+    |
+    <a href="#" (click)="delete(i); $event.preventDefault()">Usuń</a>
+  </li>
+</ul>
